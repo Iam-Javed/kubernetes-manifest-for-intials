@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: db-deploy
+  labels:
+    app: database
+  namespace: dev
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      tier: database
+  template:
+    metadata:
+      labels:
+        tier: database
+    spec:
+      containers:
+        - name: db-container
+          image: mysql:8.0
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: data-secret
+                  key: MYSQL_ROOT_PASSWORD
+            - name: MYSQL_DATABASE
+              valueFrom:
+                configMapKeyRef:
+                  name: data-config
+                  key: MYSQL_DATABASE
+          ports:
+            - name: db-port
+              containerPort: 3306
+          volumeMounts:
+            - name: dbvolume
+              mountPath: /var/lib/mysql
+      volumes:
+        - name: dbvolume
+          persistentVolumeClaim:
+            claimName: db-pvc

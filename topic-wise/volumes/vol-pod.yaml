@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: vol-pod
+  labels:
+    app: database
+spec:
+  containers:
+    - name: sql-db
+      image: mysql:8.0
+      ports:
+        - name: sql-port
+          containerPort: 3306
+
+      env:
+        - name: MYSQL_ROOT_PASSWORD
+          valueFrom:
+            - secretKeyRef:
+                name: db-secret
+                key: MYSQL_ROOT_PASSWORD
+      volumeMounts:
+        - name: dbvol
+          mountPath: /var/lib/mysql
+
+  volumes:
+    - name: dbvol
+      hostPath:
+        path: /data
+        type: DirectoryOrCreate

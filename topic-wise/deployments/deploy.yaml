@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-deploy
+  labels:
+    app: deplo-svc
+  namespace: dev
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: deplo-svc
+  template:
+    metadata:
+      labels:
+        app: deplo-svc
+    spec:
+      containers:
+        - name: web-cont
+          image: misterj25/cafe-img
+          ports:
+            - name: web-port
+              containerPort: 80
+              protocol: TCP

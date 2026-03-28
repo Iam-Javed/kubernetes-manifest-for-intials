@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx-pod
+  labels:
+    app: frontend
+  namespace: kube-kart
+spec:
+  containers:
+    - name: nginx-container
+      image: nginx:latest
+      ports:
+        - name: nginx-port
+          containerPort: 80

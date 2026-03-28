@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mysql-deploy
+  labels:
+    app: database
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      tier: database
+  template:
+    metadata:
+      labels:
+        tier: database
+    spec:
+      containers:
+        - name: mysql-cont
+          image: mysql:8.0
+          port:
+            - name: mysql-port
+              port: 3306
+          envFrom:
+            - configMapRef:
+                name: db-config
+          volumeMounts:
+            - name: dbvol
+              mountPath: /var/lib/mysql
+      volumes:
+        - name: dbvol
+          hostPath:
+            path: /data
+            type: DirectoryOrCreate
